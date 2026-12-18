@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osagent"
+version = "0.1.0"
+description = "Local AI-powered OS assistant for file organization and cleanup suggestions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "OsAgent Contributors"},
+]
+requires-python = ">=3.10"
+dependencies = [
+  "psutil>=7.2.2",
+  "watchdog>=6.0.0",
+  "win10toast-click>=0.1.2",
+]
+keywords = ["ollama", "filesystem", "assistant", "automation", "windows"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Desktop Environment :: File Managers",
+  "Topic :: System :: Monitoring",
+  "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2",
+  "pytest>=9.0.2",
+  "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/osagent"
+Repository = "https://github.com/example/osagent"
+Issues = "https://github.com/example/osagent/issues"
+
+[project.scripts]
+osagent = "osagent.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["osagent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
